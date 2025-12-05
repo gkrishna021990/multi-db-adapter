@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    primary:
+      url: jdbc:mysql://localhost:3306/primarydb
+      username: root
+      password: root
+      driver-class-name: com.mysql.cj.jdbc.Driver
+    secondary:
+      url: jdbc:postgresql://localhost:5432/secondarydb
+      username: postgres
+      password: root
+      driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  data:
+    jpa:
+      repositories:
+        primary-packages: com.helper.multidbadapter.primary.entity
+        secondary-packages: com.helper.multidbadapter.secondary.entity
+  jpa-packages:
+    primary: com.helper.multidbadapter.entity.primary.entity
+    secondary: com.helper.multidbadapter.entity.secondary.entity
